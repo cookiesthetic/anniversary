@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verdant to Rose — Kenangan interaktif bab demi bab.">
+    <meta name="theme-color" content="#7E8C69">
+    <title>Verdant to Rose — Cerita Kita</title>
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/bhb7sib.css" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body data-story-page="intro" class="page-theme-intro vtr-ambient-bg min-h-screen font-sans text-vtr-ink antialiased selection:bg-vtr-tearose/50">
+    <!-- Particle Burst Canvas -->
+    <canvas id="vtr-particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Full-Bleed Photo Mosaic Backdrop -->
+    <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div id="vtr-mosaic" class="vtr-mosaic"></div>
+        <div class="vtr-mosaic__veil"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(45,52,40,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,52,40,0.03)_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+    </div>
+
+    <!-- Top-Right Controls: Language Switcher (Always Visible) + Music Toggle -->
+    <div class="fixed right-3 top-3 z-50 flex items-center gap-1.5 sm:right-6 sm:top-6 sm:gap-2">
+        <div id="lang-switcher" class="inline-flex items-center rounded-full border border-white/80 bg-white/95 p-0.5 shadow-card sm:p-1" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-choice="id" class="rounded-full bg-vtr-reseda px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-white transition sm:px-3 sm:text-[11px]">ID</button>
+            <button type="button" data-lang-choice="en" class="rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-vtr-muted transition sm:px-3 sm:text-[11px]">EN</button>
+        </div>
+
+        <div id="music-container" class="hidden">
+            <button id="music-btn" type="button" aria-label="Putar musik latar" class="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-vtr-ink shadow-card transition hover:-translate-y-0.5 hover:bg-white sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-xs">
+                <span class="music-pill-icon grid h-5 w-5 place-items-center rounded-full bg-vtr-champagne text-vtr-reseda sm:h-6 sm:w-6">♫</span>
+                <span class="music-pill-text" data-i18n="music.play">Putar musik</span>
+            </button>
+            <audio id="bg-music" loop preload="none">
+                <source src="assets/audio/bg-music.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <!-- Entry Gate / Prologue Screen -->
+    <section id="login-screen" class="screen active min-h-screen px-4 py-10">
+        <div class="mx-auto w-full max-w-2xl rounded-[2rem] border border-white/80 bg-white/88 p-7 shadow-soft backdrop-blur-md sm:p-11">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-vtr-reseda/15 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-vtr-reseda">
+                    <span class="h-1.5 w-1.5 rounded-full bg-vtr-reseda"></span>
+                    <span data-i18n="brand.pill">Story Shell</span>
+                </span>
+                <span class="font-script text-2xl text-vtr-reseda" data-i18n="brand.private">Kenangan Pribadi</span>
+            </div>
+
+            <h1 class="mt-5 font-display text-4xl font-semibold leading-tight text-vtr-ink sm:text-6xl" data-i18n-html="gate.title">
+                Dari hijau yang tenang,<br>
+                <span class="font-script text-5xl font-normal text-[#B85D72] sm:text-6xl">mekar menjadi mawar.</span>
+            </h1>
+            <p class="mt-4 max-w-xl text-sm leading-7 text-vtr-muted" data-i18n="gate.subtitle">
+                Gerbang ini menuju isi perjalanan kita mulai dari awal sampai detik ini, baca pelan pelan aja yaa..
+            </p>
+
+            <div class="mt-6 rounded-2xl border border-vtr-sage/25 bg-vtr-cream/85 p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-vtr-reseda" data-i18n="gate.label">Gerbang Pembuka</p>
+                </div>
+                <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+                    <input
+                        id="passcode-input"
+                        type="text"
+                        placeholder="Ketik kata sandi..."
+                        data-i18n-placeholder="gate.placeholder"
+                        autocomplete="off"
+                        class="flex-1 rounded-xl border border-vtr-sage/35 bg-white px-4 py-3 text-sm text-vtr-ink placeholder:text-vtr-muted/60 focus:border-vtr-reseda focus:outline-none"
+                    >
+                    <button
+                        id="submit-answer"
+                        type="button"
+                        data-i18n="gate.enter"
+                        class="rounded-xl bg-gradient-to-r from-vtr-reseda to-[#8E9F7B] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-white shadow-card transition hover:-translate-y-0.5 hover:shadow-soft"
+                    >
+                        Buka Cerita
+                    </button>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-3">
+                    <p id="error-message" class="error-hidden text-xs font-medium text-[#B85D72]" data-i18n="gate.error">
+                        Petunjuk: tanggal anniversary kita... ytta saja
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wrong-Password Vignette -->
+    <div id="wrong-overlay" class="wrong-overlay" role="alertdialog" aria-modal="true" aria-labelledby="wrong-text" hidden>
+        <div class="wrong-card">
+            <img src="assets/photos/wrong-chibi.webp" alt="" width="560" height="560" class="wrong-chibi" id="wrong-chibi">
+            <p id="wrong-text" class="wrong-text" data-i18n="gate.wrong">Salah oi masa kamu gatau wkwk</p>
+            <button id="wrong-dismiss" type="button" class="wrong-dismiss" data-i18n="gate.wrong_dismiss">Coba Lagi</button>
+        </div>
+    </div>
+
+    <!-- Main Story Shell -->
+    <main id="main-scrapbook" class="screen hidden mx-auto w-full max-w-6xl px-3 pb-16 pt-16 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
+        <section class="relative rounded-[1.75rem] border border-white/80 shadow-soft sm:rounded-[2rem]">
+            <div class="pointer-events-none absolute inset-0 -z-10 rounded-[1.75rem] bg-white/85 backdrop-blur-md sm:rounded-[2rem]" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-[1.75rem] border-b border-vtr-champagne px-4 py-3.5 sm:rounded-t-[2rem] sm:px-7 sm:py-4">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <span class="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-vtr-reseda to-vtr-blossom"></span>
+                    <div>
+                        <p class="text-[10px] font-medium uppercase tracking-[0.18em] text-vtr-reseda sm:text-[11px]">Story Shell</p>
+                        <p class="text-[11px] text-vtr-muted sm:text-xs" data-i18n="shell.subtitle">Verdant to Rose — Bab demi Bab</p>
+                    </div>
+                </div>
+                <button id="reset-story-progress" type="button" data-i18n="shell.reset" class="rounded-full border border-vtr-champagne bg-white px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-vtr-muted transition hover:border-vtr-blossom hover:text-[#B85D72] sm:px-4 sm:py-2 sm:text-[11px]">
+                    Ulang Progres
+                </button>
+            </div>
+            <div class="relative min-h-[70vh] rounded-b-[1.75rem] bg-vtr-cream/60 sm:min-h-[76vh] sm:rounded-b-[2rem]">
+                <div id="story-scene-root" class="min-h-[70vh] sm:min-h-[76vh]"></div>
+            </div>
+        </section>
+
+        <!-- Story Atlas & Chapter Navigator -->
+        <section class="reveal mt-6 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+            <article class="rounded-[2rem] border border-white/80 bg-white/90 p-6 shadow-card sm:p-8">
+                <span class="font-script text-3xl text-vtr-reseda" data-i18n="atlas.script">Peta Cerita</span>
+                <h2 class="mt-1 font-display text-3xl font-semibold text-vtr-ink" data-i18n="atlas.title">Note</h2>
+                <p class="mt-3 text-sm leading-7 text-vtr-muted" data-i18n="atlas.desc">
+                    Bacanya pelan pelan aja, aku bikinnya lama :)
+                </p>
+
+                <div class="mt-6 rounded-2xl border border-vtr-champagne bg-vtr-cream/80 p-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <span id="story-progress-text" class="text-xs font-medium uppercase tracking-[0.14em] text-vtr-ink">1 dari 6 chapter siap dibuka</span>
+                        <span class="rounded-full bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-vtr-reseda" data-i18n="atlas.progress_label">Progress</span>
+                    </div>
+                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-vtr-champagne">
+                        <div id="story-progress-bar" class="story-progress-fill h-full w-0 rounded-full"></div>
+                    </div>
+                    <p id="story-next-text" class="mt-3 text-xs leading-6 text-vtr-muted">Bab berikutnya: Ruang Galeri — Momen-momen yang sengaja aku simpan.</p>
+                </div>
+            </article>
+
+            <div class="story-grid grid gap-3 sm:grid-cols-2 xl:grid-cols-3" id="story-card-grid">
+                <a data-story-link data-story-target="chapter-1-time" href="pages/chapter-1.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph01-t.webp" alt="Bab 1 Kapsul Waktu" width="420" height="420" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">🌿</span>
+                        <span class="story-mini" data-i18n="card.ch1.mood">Verdant</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-reseda/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-vtr-reseda" data-i18n="card.ch1.badge">Bab 1</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">01 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch1.title">Kapsul Waktu</h3>
+                </a>
+
+                <a data-story-link data-story-target="chapter-2-gallery" href="pages/chapter-2.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph02-t.webp" alt="Bab 2 Ruang Galeri" width="420" height="420" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">📷</span>
+                        <span class="story-mini" data-i18n="card.ch2.mood">Sage</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-sage/20 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-vtr-reseda" data-i18n="card.ch2.badge">Bab 2</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">02 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch2.title">Ruang Galeri</h3>
+                </a>
+
+                <a data-story-link data-story-target="chapter-3-reasons" href="pages/chapter-3.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph03-t.webp" alt="Bab 3 Alasan Kecil" width="420" height="420" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">✨</span>
+                        <span class="story-mini" data-i18n="card.ch3.mood">Sampanye</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-champagne px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-vtr-bark" data-i18n="card.ch3.badge">Bab 3</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">03 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch3.title">Alasan Kecil</h3>
+                </a>
+
+                <a data-story-link data-story-target="chapter-3-coupons" href="pages/chapter-3-coupons.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph04-t.webp" alt="Bab 4 Dek Kupon" width="420" height="420" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">🎟️</span>
+                        <span class="story-mini" data-i18n="card.ch4.mood">Tea Rose</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-tearose/45 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#9E4E60]" data-i18n="card.ch4.badge">Bab 4</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">04 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch4.title">Dek Kupon</h3>
+                </a>
+
+                <a data-story-link data-story-target="chapter-4-video" href="pages/chapter-4.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph05-t.webp" alt="Bab 5 Mekar &amp; Teater" width="420" height="420" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">🌸</span>
+                        <span class="story-mini" data-i18n="card.ch5.mood">Mekar 3D</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-blossom/40 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#9E4E60]" data-i18n="card.ch5.badge">Bab 5</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">05 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch5.title">Mekar &amp; Teater</h3>
+                </a>
+
+                <a data-story-link data-story-target="chapter-4-letter" href="pages/chapter-4-letter.html" class="story-link-card rounded-2xl p-3.5 shadow-sm">
+                    <div class="story-visual">
+                        <img data-photo-img src="assets/photos/ph06-t.webp" alt="Bab 6 Surat Penutup" width="420" height="420" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                        <span class="story-icon-badge">💌</span>
+                        <span class="story-mini" data-i18n="card.ch6.mood">Penutup</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                        <span class="rounded-full bg-vtr-blossom/60 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8E3F52]" data-i18n="card.ch6.badge">Bab 6</span>
+                        <span class="text-[10px] font-medium text-vtr-muted">06 / 06</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-xl font-semibold text-vtr-ink" data-i18n="card.ch6.title">Surat Penutup</h3>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="js/photos.js?v=5"></script>
+    <script src="js/i18n.js?v=5"></script>
+    <script src="js/bouquet.js?v=5"></script>
+    <script src="js/script.js?v=5"></script>
+</body>
+</html>
