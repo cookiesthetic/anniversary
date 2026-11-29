@@ -736,20 +736,33 @@ function bindChapterInteractions(root = document) {
 function showWrongPasscode() {
     const overlay = document.getElementById("wrong-overlay");
     if (!overlay) return;
+    // Use both hidden=false AND removing the class for max cross-browser compat
     overlay.hidden = false;
+    overlay.removeAttribute("hidden");
+    overlay.style.display = "grid";
     // Re-trigger the CSS animations on repeat failures.
     overlay.querySelectorAll(".wrong-card, .wrong-chibi").forEach((el) => {
         el.style.animation = "none";
         void el.offsetWidth;
         el.style.animation = "";
     });
+    // Ensure chibi image is loaded (force src reload if needed)
+    const chibi = overlay.querySelector(".wrong-chibi");
+    if (chibi && !chibi.complete) {
+        const src = chibi.src;
+        chibi.src = "";
+        chibi.src = src;
+    }
     playWrongSound();
     overlay.querySelector("#wrong-dismiss")?.focus();
 }
 
 function hideWrongPasscode() {
     const overlay = document.getElementById("wrong-overlay");
-    if (overlay) overlay.hidden = true;
+    if (overlay) {
+        overlay.hidden = true;
+        overlay.style.display = "";
+    }
     document.getElementById("passcode-input")?.focus();
 }
 
